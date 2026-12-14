@@ -2,6 +2,8 @@
 
 > 一个给「天下有情人」做的小东西：两个人各写一半，两半合上，才成一封完整的信。
 
+**在线体验：<https://yyyc0609.github.io/hebi/>**
+
 ![首页](assets/screenshot-home.png)
 
 ## 是什么
