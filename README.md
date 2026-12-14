@@ -42,7 +42,7 @@ python -m http.server 8000
 
 ## 部署
 
-仓库根目录就是站点根目录。详细的零基础步骤见 [发布指南](发布指南.md)：注册 GitHub → 建仓库 → 上传文件 → 开启 Pages。
+仓库根目录就是站点根目录：在 GitHub 仓库的 `Settings → Pages` 里，Source 选 `Deploy from a branch`，Branch 选 `main`、目录选 `/ (root)`，保存后等 1–2 分钟即可。
 
 ## 技术
 
