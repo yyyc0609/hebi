@@ -1,0 +1,16 @@
+{
+  "name": "合璧 · 有些话，要两半才拼得出来",
+  "short_name": "合璧",
+  "description": "两个人各写一半。两半合上，才成一封完整的信。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0f15",
+  "theme_color": "#0c0f15",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

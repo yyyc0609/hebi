@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>合璧 · 有些话，要两半才拼得出来</title>
+<meta name="description" content="两个人各写一半。两半合上，才成一封完整的信。" />
+<meta name="theme-color" content="#0c0f15" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="assets/icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="合璧" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta property="og:title" content="合璧 · 有些话，要两半才拼得出来" />
+<meta property="og:description" content="两个人各写一半。两半合上，才成一封完整的信。" />
+<meta property="og:type" content="website" />
+<style>
+  :root{
+    --bg:#0c0f15;
+    --ink:#f2ede2;
+    --muted:#9aa0ad;
+    --jade:#8fe3c8;
+    --gold:#e7c48f;
+    --line:rgba(255,255,255,.14);
+    --danger:#f0a0a0;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;min-height:100%}
+  body{
+    min-height:100vh;
+    color:var(--ink);
+    font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    background:
+      radial-gradient(900px 520px at 50% -12%, rgba(143,227,200,.12), transparent 65%),
+      radial-gradient(700px 480px at 108% 106%, rgba(231,196,143,.10), transparent 60%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body::after{
+    content:"";
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size:46px 46px;
+    -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.6), transparent 70%);
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,.6), transparent 70%);
+  }
+  main{position:relative;z-index:1}
+  .view{display:none;width:min(680px,100%);margin:0 auto;padding:46px 24px 72px}
+  .view.active{display:block;animation:rise .45s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .hidden{display:none !important}
+
+  .hero{text-align:center;padding-top:6vh}
+  .emblem{width:112px;height:112px;display:block;margin:0 auto 20px;overflow:visible}
+  .emblem .half{fill:none;stroke:url(#jade);stroke-width:4.5;stroke-linecap:round;filter:drop-shadow(0 0 10px rgba(143,227,200,.25))}
+  .emblem .l{animation:breatheL 3.6s ease-in-out infinite alternate}
+  .emblem .r{animation:breatheR 3.6s ease-in-out infinite alternate}
+  @keyframes breatheL{from{transform:translateX(-6px)}to{transform:translateX(-1.5px)}}
+  @keyframes breatheR{from{transform:translateX(6px)}to{transform:translateX(1.5px)}}
+  @media (prefers-reduced-motion:reduce){.emblem .l,.emblem .r{animation:none}}
+  .brand{
+    margin:0;font-size:clamp(44px,10vw,68px);font-weight:600;
+    letter-spacing:.32em;text-indent:.32em;line-height:1.15;
+    background:linear-gradient(135deg,#f6f0e2 20%,var(--jade) 55%,var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .tagline{margin:18px 0 0;font-size:18px;letter-spacing:.08em;color:#e8e1d3}
+  .lede{margin:28px 0 34px;line-height:2;color:var(--muted);font-size:15px}
+  .actions{display:flex;flex-direction:column;gap:12px;width:min(320px,100%);margin:0 auto}
+  @media (min-width:520px){.actions{flex-direction:row;justify-content:center;width:auto;flex-wrap:wrap}}
+  .btn{
+    appearance:none;border:1px solid transparent;border-radius:999px;
+    padding:14px 26px;font:inherit;font-size:16px;letter-spacing:.06em;
+    cursor:pointer;transition:.18s ease;font-family:inherit;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{
+    background:linear-gradient(135deg,#a9efd9,#8fe3c8 55%,#e7c48f);
+    color:#0b2019;font-weight:600;box-shadow:0 10px 34px rgba(143,227,200,.16);
+  }
+  .btn.primary:hover{filter:brightness(1.05)}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.04)}
+  .btn.small{padding:10px 18px;font-size:14px}
+  .btn.wide{width:100%;margin-top:22px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .fineprint{margin:22px 0 0;font-size:12px;letter-spacing:.04em;color:#7f8695}
+  .entry-alt{margin:18px 0 0}
+  .link-btn{
+    background:none;border:none;cursor:pointer;padding:6px;
+    color:var(--muted);font:inherit;font-size:13px;letter-spacing:.06em;
+    text-decoration:underline;text-underline-offset:5px;
+  }
+  .link-btn:hover{color:var(--ink)}
+
+  .how{display:grid;grid-template-columns:1fr;gap:12px;margin:56px auto 0;max-width:560px;text-align:left}
+  @media (min-width:640px){.how{grid-template-columns:repeat(3,1fr)}}
+  .how-item{border-top:1px solid var(--line);padding:14px 4px 0}
+  .how-num{font-size:12px;letter-spacing:.2em;color:var(--gold)}
+  .how-item p{margin:6px 0 0;font-size:14px;line-height:1.8;color:var(--muted)}
+
+  .back{display:inline-block;color:var(--muted);text-decoration:none;font-size:13px;letter-spacing:.05em;margin-bottom:34px}
+  .back:hover{color:var(--ink)}
+  .eyebrow{margin:0 0 8px;font-size:12px;letter-spacing:.34em;color:var(--jade)}
+  .h2{margin:0;font-size:clamp(26px,5vw,36px);font-weight:600;letter-spacing:.06em}
+  .sub{margin:14px 0 26px;font-size:15px;line-height:1.9;color:var(--muted)}
+
+  .field{display:block;margin-bottom:18px}
+  .field-label{display:block;font-size:14px;letter-spacing:.08em;color:var(--gold);margin-bottom:8px}
+  .prompt-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .prompt-input{
+    flex:1;min-width:0;background:transparent;border:none;
+    border-bottom:1px dashed rgba(255,255,255,.28);
+    color:var(--gold);font-family:inherit;font-size:15px;letter-spacing:.06em;
+    padding:8px 2px;outline:none;
+  }
+  .prompt-input:focus{border-bottom-color:var(--jade)}
+  .reroll{
+    flex:none;background:transparent;border:1px solid var(--line);color:var(--muted);
+    font-family:inherit;font-size:12px;letter-spacing:.04em;
+    border-radius:999px;padding:6px 11px;cursor:pointer;
+  }
+  .reroll:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+  .input,.codebox{
+    width:100%;border:1px solid var(--line);border-radius:14px;
+    background:rgba(255,255,255,.035);color:var(--ink);
+    font-family:inherit;font-size:16px;line-height:1.7;padding:13px 16px;
+    outline:none;transition:border-color .15s ease, background .15s ease;
+  }
+  .input::placeholder,.codebox::placeholder{color:#646b79}
+  .input:focus,.codebox:focus{border-color:rgba(143,227,200,.62);background:rgba(143,227,200,.05)}
+  .codebox{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.01em;resize:vertical;word-break:break-all}
+  .hint{margin:2px 0 0;font-size:13px;line-height:1.8;color:#7f8695}
+  .error{min-height:20px;margin:12px 0 0;font-size:13px;color:var(--danger);letter-spacing:.02em}
+
+  .panel{margin-top:26px;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015))}
+  .panel-head{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.12em;color:var(--jade);margin-bottom:10px}
+  .seal-dot{width:8px;height:8px;border-radius:50%;background:var(--jade);box-shadow:0 0 12px var(--jade)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .card-preview{display:block;width:100%;max-width:420px;height:auto;margin:16px auto 4px;border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+
+  .result{margin-top:8px}
+  .result-head{font-size:14px;letter-spacing:.2em;color:var(--gold);margin-bottom:14px}
+  .letter{
+    border:1px solid var(--line);border-radius:20px;padding:24px 22px;
+    background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+  }
+  .letter-half + .letter-half{margin-top:20px;padding-top:20px;border-top:1px dashed rgba(255,255,255,.16)}
+  .lh-title{font-size:12px;letter-spacing:.28em;color:var(--jade);margin-bottom:10px}
+  .letter p{margin:9px 0;font-size:17px;line-height:1.85}
+  .letter .q{display:block;font-size:12px;letter-spacing:.16em;color:var(--muted);margin-bottom:2px}
+  .letter .blank{color:#6a7180;font-size:14px;letter-spacing:.08em}
+  .letter-end{margin-top:22px;text-align:center;font-size:13px;letter-spacing:.22em;color:var(--gold)}
+  .footer{margin-top:46px;text-align:center;font-size:12px;color:#687083;letter-spacing:.06em;padding-bottom:26px}
+  @media (max-width:560px){
+    .view{padding:30px 16px 54px}
+    .hero{padding-top:2vh}
+    .emblem{width:86px;height:86px;margin-bottom:14px}
+    .brand{font-size:42px}
+    .tagline{font-size:16px;letter-spacing:.04em}
+    .lede{margin:20px 0 26px;font-size:14px}
+    .actions{width:100%}
+    .how{margin-top:40px}
+    .btn{padding:14px 20px}
+    .sub{font-size:14px}
+    .panel{padding:18px 16px}
+    .letter{padding:18px 16px}
+    .letter p{font-size:16px}
+    .prompt-input{font-size:16px}
+    .input{font-size:16px}
+    .codebox{font-size:12px}
+    .row .btn{flex:1 1 auto}
+    .card-preview{max-width:100%}
+    .entry-alt{margin-top:14px}
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="jade" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#b4f3e0"/>
+            <stop offset=".55" stop-color="#8fe3c8"/>
+            <stop offset="1" stop-color="#e7c48f"/>
+          </linearGradient>
+        </defs>
+        <path class="half l" d="M60 14 A46 46 0 0 0 60 106" />
+        <path class="half r" d="M60 14 A46 46 0 0 1 60 106" />
+      </svg>
+      <h1 class="brand">合璧</h1>
+      <p class="tagline">有些话，要两半才拼得出来。</p>
+      <p class="lede">两个人各写一半。<br />少了谁，都不成句。</p>
+      <div class="actions">
+        <button class="btn primary" type="button" data-go="write">我先写一半</button>
+        <button class="btn ghost" type="button" data-go="join">我有 TA 的半璧</button>
+      </div>
+      <p class="entry-alt"><button class="link-btn" type="button" data-go="open">TA 把合璧信发回来了 →</button></p>
+      <p class="fineprint">不上传 · 不登录 · 只在你们的浏览器里</p>
+    </div>
+    <div class="how">
+      <div class="how-item"><div class="how-num">01</div><p>你先写三句，封成一张「半璧」。</p></div>
+      <div class="how-item"><div class="how-num">02</div><p>把半璧发给 TA，等 TA 写下自己那一半。</p></div>
+      <div class="how-item"><div class="how-num">03</div><p>两半合上，才见这一封；TA 还能把回执留给你。</p></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-write">
+    <a class="back" href="#" data-go="home">← 回去</a>
+    <p class="eyebrow">第一半</p>
+    <h2 class="h2">写下你的那一半</h2>
+    <p class="sub">三句的开头你可以换，也可以自己写；后半句随手写，写不写满都行。TA 现在只看得到开头，看不到你写了什么。</p>
+
+    <div id="writeFieldsWrap">
+      <div class="field">
+        <div class="prompt-row">
+          <input class="prompt-input" id="wp1" type="text" maxlength="26" value="我想和你一起" aria-label="第一句的开头" />
+          <button class="reroll" type="button" data-reroll="1">换一题</button>
+        </div>
+        <input class="input" id="w1" type="text" maxlength="60" autocomplete="off" placeholder="接着这句往下写……" />
+      </div>
+      <div class="field">
+        <div class="prompt-row">
+          <input class="prompt-input" id="wp2" type="text" maxlength="26" value="我记得那天" aria-label="第二句的开头" />
+          <button class="reroll" type="button" data-reroll="2">换一题</button>
+        </div>
+        <input class="input" id="w2" type="text" maxlength="60" autocomplete="off" placeholder="接着这句往下写……" />
+      </div>
+      <div class="field">
+        <div class="prompt-row">
+          <input class="prompt-input" id="wp3" type="text" maxlength="26" value="如果能重来，我想" aria-label="第三句的开头" />
+          <button class="reroll" type="button" data-reroll="3">换一题</button>
+        </div>
+        <input class="input" id="w3" type="text" maxlength="60" autocomplete="off" placeholder="接着这句往下写……" />
+      </div>
+      <p class="hint">题目池里一百来句，可以一直换，也可以把开头改成你自己的话。写一句也行，空着的就留白。</p>
+      <button class="btn primary wide" type="button" id="btnSeal">封成半璧</button>
+      <p class="error" id="writeError" role="alert"></p>
+    </div>
+
+    <div class="panel hidden" id="writeDone">
+      <div class="panel-head"><span class="seal-dot"></span>你的半璧 · 已封好</div>
+      <p class="sub" style="margin-bottom:10px">把这张卡或下面这串发给 TA。这就是半璧的全部——没有服务器，也没有备份。</p>
+      <img class="card-preview" id="keycardPreview" alt="半璧钥匙卡" />
+      <div class="row">
+        <button class="btn primary small" type="button" id="btnSaveCard">保存钥匙卡</button>
+        <button class="btn ghost small" type="button" id="btnCopyHalf">复制半璧码</button>
+        <button class="btn ghost small" type="button" id="btnShareHalf">分享给 TA</button>
+        <button class="btn ghost small" type="button" id="btnRewrite">重新写</button>
+      </div>
+      <p class="fineprint" id="copyHint"></p>
+      <textarea class="codebox" id="halfCode" rows="4" readonly style="margin-top:14px"></textarea>
+    </div>
+  </section>
+
+  <section class="view" id="view-join">
+    <a class="back" href="#" data-go="home">← 回去</a>
+    <p class="eyebrow">第二半</p>
+    <h2 class="h2">合上 TA 的那一半</h2>
+
+    <div id="joinStep1">
+      <p class="sub">先把 TA 给你的半璧贴进来。TA 写的三句会被锁住，直到你把自己的这一半写完，它们才会一起出现。</p>
+      <label class="field">
+        <span class="field-label">TA 的半璧</span>
+        <textarea class="codebox" id="incomingCode" rows="4" placeholder="把 TA 发来的那串贴在这里……" spellcheck="false"></textarea>
+      </label>
+      <button class="btn primary wide" type="button" id="btnOpenHalf">解开半璧</button>
+      <p class="error" id="joinError" role="alert"></p>
+    </div>
+
+    <div id="joinStep2" class="hidden">
+      <p class="sub">TA 定下了这三句的开头。现在轮到你——接着它们，写下你的那一半。</p>
+      <div class="panel" style="margin-top:0">
+        <div class="panel-head"><span class="seal-dot"></span>TA 的半璧已在此</div>
+        <div id="joinFields"></div>
+        <button class="btn primary wide" type="button" id="btnJoin">合璧</button>
+        <p class="error" id="joinError2" role="alert"></p>
+      </div>
+    </div>
+
+    <div id="joinResult" class="hidden">
+      <div class="result">
+        <div class="result-head">两半合上了。</div>
+        <div class="letter" id="letter"></div>
+      </div>
+      <div class="row">
+        <button class="btn primary small" type="button" id="btnCopyLetter">复制这封信</button>
+        <button class="btn ghost small" type="button" id="btnDownload">存成文本</button>
+        <button class="btn ghost small" type="button" id="btnAgain">再来一封</button>
+      </div>
+      <p class="fineprint" id="letterHint"></p>
+
+      <div class="panel">
+        <div class="panel-head"><span class="seal-dot"></span>把这一封带回给 TA</div>
+        <p class="sub" style="margin-bottom:10px">TA 还没看到这封信。复制这串「合璧回执码」发给 TA，让 TA 也打开它。</p>
+        <textarea class="codebox" id="receiptOut" rows="4" readonly></textarea>
+        <div class="row">
+          <button class="btn primary small" type="button" id="btnCopyReceipt">复制回执码</button>
+          <button class="btn ghost small" type="button" id="btnShareReceipt">分享回执码</button>
+        </div>
+        <p class="fineprint" id="receiptHint"></p>
+      </div>
+
+      <p class="fineprint">这封信只在这台设备的浏览器里出现过，没有被存到任何地方。</p>
+    </div>
+  </section>
+
+  <section class="view" id="view-open">
+    <a class="back" href="#" data-go="home">← 回去</a>
+    <p class="eyebrow">回执</p>
+    <h2 class="h2">TA 把合璧信发回来了</h2>
+
+    <div id="openStep1">
+      <p class="sub">把 TA 发回来的那串回执码贴进来，就能看到你们两个人的这一封。</p>
+      <label class="field">
+        <span class="field-label">合璧回执码</span>
+        <textarea class="codebox" id="receiptCode" rows="4" placeholder="把 TA 发回来的那串贴在这里（以 HB2. 开头）……" spellcheck="false"></textarea>
+      </label>
+      <button class="btn primary wide" type="button" id="btnOpenReceipt">打开这封信</button>
+      <p class="error" id="receiptError" role="alert"></p>
+    </div>
+
+    <div id="openResult" class="hidden">
+      <div class="result">
+        <div class="result-head">两半合上了。</div>
+        <div class="letter" id="letterOpen"></div>
+      </div>
+      <div class="row">
+        <button class="btn primary small" type="button" id="btnCopyLetterOpen">复制这封信</button>
+        <button class="btn ghost small" type="button" id="btnDownloadOpen">存成文本</button>
+      </div>
+      <p class="fineprint" id="letterHintOpen"></p>
+      <p class="fineprint">这封信只在这台设备的浏览器里出现过，没有被存到任何地方。</p>
+    </div>
+  </section>
+
+  <p class="footer">《合璧》v0.3 · 做给还愿意把话说完的人</p>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  var $ = function(id){ return document.getElementById(id); };
+  var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
+
+  function showView(name){
+    views.forEach(function(v){ v.classList.toggle('active', v.id === 'view-' + name); });
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener('click', function(e){
+    var go = e.target.closest ? e.target.closest('[data-go]') : null;
+    if (go){ e.preventDefault(); showView(go.getAttribute('data-go')); return; }
+
+    var rr = e.target.closest ? e.target.closest('[data-reroll]') : null;
+    if (rr){
+      var slot = rr.getAttribute('data-reroll');
+      var input = $('wp' + slot);
+      var cur = input.value.trim();
+      var opts = PROMPT_BANK.filter(function(p){ return p !== cur; });
+      input.value = opts[Math.floor(Math.random() * opts.length)];
+    }
+  });
+
+  var DEFAULT_PROMPTS = ['我想和你一起', '我记得那天', '如果能重来，我想'];
+  var PROMPT_BANK = [
+    '我想和你一起',
+    '我记得那天',
+    '如果能重来，我想',
+    '我最想和你去的地方是',
+    '我们之间最小的一件东西是',
+    '我最想对你说',
+    '谢谢你曾经',
+    '我最怀念的瞬间是',
+    '如果还有一天，我想',
+    '我们做过最傻的一件事是',
+    '你身上我最喜欢的一点是',
+    '我想和你一起吃',
+    '我最想和你过的节日是',
+    '那次没说完的话是',
+    '我最舍不得的是',
+    '我想和你重新去一次',
+    '你不在的时候，我',
+    '我偷偷练过的一句话是',
+    '如果现在能给你发消息，我想',
+    '我们第一次见面那天',
+    '我最后悔的一次',
+    '你笑起来的时候',
+    '我想把你介绍给',
+    '我欠你一句',
+    '我从来没告诉过你',
+    '如果有一天我们老了',
+    '我想和你一起浪费的下午',
+    '你最喜欢的那首歌',
+    '只有我们懂的暗号',
+    '吵架的时候，我其实想',
+    '我看见你时最先看',
+    '你让我不像我自己的一次',
+    '我为你撒过的第一个谎',
+    '我想跟你学的第一件事',
+    '我想教你的一件小事',
+    '假如我们还有一次约会',
+    '你为我做过的一件小事',
+    '我半夜想起你的时候',
+    '我把你写进过的计划',
+    '我想和你一起养的',
+    '你最让我心安的一刻',
+    '我最想听你再说一遍',
+    '我想在你生日那天',
+    '说完“算了吧”之后，我',
+    '我们之间最短的一次对话',
+    '你离开以后，我',
+    '我至今没删的',
+    '我至今没发出去的',
+    '如果能再见一面，我想',
+    '我常常梦见',
+    '我记得你的',
+    '你忘了，但我记得',
+    '我们没来得及',
+    '我最想和你在冬天',
+    '如果下雪了，我想',
+    '我们认识的第一天',
+    '我们的第一百天',
+    '我们最后一次',
+    '谁都不肯先说的那句话',
+    '我藏了很久的一句',
+    '在我心里你一直是',
+    '如果可以把时间停住',
+    '你会怎么形容我',
+    '我想听你叫我',
+    '我们之间最安静的一次',
+    '那天你哭了，我',
+    '那天你笑了，我',
+    '我学会做饭是因为',
+    '我走过我们常走的那条路',
+    '我买了两张票',
+    '我其实一直想问你',
+    '我有一点点嫉妒',
+    '你手机里我的名字',
+    '我想把这句话烂在肚子里',
+    '你曾经问我',
+    '如果能交换一天',
+    '我欠你一个',
+    '我的输入法还记着',
+    '我还在用的那件东西',
+    '你走之后我才发现',
+    '如果现在下一场雨',
+    '我手机里第三张照片',
+    '那家店已经关了',
+    '我们常走的那条街',
+    '如果我变成一只猫',
+    '只有你懂的那个笑话',
+    '我学会的第一句你的口头禅',
+    '我最想和你分享的坏消息',
+    '我最想和你分享的好消息',
+    '假如回到那天晚上',
+    '你睡着以后我',
+    '那天的天气',
+    '我们最后一次牵手',
+    '你给我的那条消息',
+    '我打了没发出去的字',
+    '我最想重来的一刻',
+    '我们之间最像电影的一幕',
+    '如果我们是两棵树',
+    '今天，我最想告诉你'
+  ];
+
+  /* ---- packing: utf8 -> xor -> base64url ---- */
+  var XOR_KEY = new TextEncoder().encode('合璧·hebi·v2·2026');
+  var HALF_PREFIX = 'HB1.';
+  var RECEIPT_PREFIX = 'HB2.';
+
+  function xorBytes(bytes){
+    var out = new Uint8Array(bytes.length);
+    for (var i = 0; i < bytes.length; i++){
+      out[i] = bytes[i] ^ XOR_KEY[i % XOR_KEY.length] ^ 0x5a;
+    }
+    return out;
+  }
+  function bytesToB64Url(bytes){
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  function b64UrlToBytes(str){
+    var s = str.replace(/-/g,'+').replace(/_/g,'/');
+    while (s.length % 4) s += '=';
+    var bin = atob(s);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function packObj(obj, prefix){
+    var payload = JSON.stringify(obj);
+    return prefix + bytesToB64Url(xorBytes(new TextEncoder().encode(payload)));
+  }
+  function unpackObj(code, prefix){
+    var c = String(code || '').replace(/\s+/g,'').trim();
+    if (!c.startsWith(prefix)) throw new Error('format');
+    var bytes = xorBytes(b64UrlToBytes(c.slice(prefix.length)));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  function normList(list, n, max){
+    var arr = Array.isArray(list) ? list.slice(0, n) : [];
+    while (arr.length < n) arr.push('');
+    return arr.map(function(x){ return String(x == null ? '' : x).slice(0, max || 200); });
+  }
+  function packHalf(prompts, answers){
+    return packObj({v:2, p:prompts, a:answers}, HALF_PREFIX);
+  }
+  function unpackHalf(code){
+    var obj = unpackObj(code, HALF_PREFIX);
+    if (obj && obj.v === 1){ return { prompts: DEFAULT_PROMPTS.slice(), answers: normList(obj.a, 3) }; }
+    if (obj && obj.v === 2){
+      var prompts = normList(obj.p, 3, 26).map(function(x){ return x.trim() || '我想说'; });
+      return { prompts: prompts, answers: normList(obj.a, 3) };
+    }
+    throw new Error('format');
+  }
+  function packReceipt(prompts, a, b){
+    return packObj({v:1, p:prompts, a:a, b:b}, RECEIPT_PREFIX);
+  }
+  function unpackReceipt(code){
+    var obj = unpackObj(code, RECEIPT_PREFIX);
+    if (!obj || obj.v !== 1) throw new Error('format');
+    var prompts = normList(obj.p, 3, 26).map(function(x){ return x.trim() || '我想说'; });
+    return { prompts: prompts, a: normList(obj.a, 3), b: normList(obj.b, 3) };
+  }
+
+  /* ---- helpers ---- */
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(ch){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+    });
+  }
+  function showError(id, msg){ $(id).textContent = msg || ''; }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function copyText(text, hintId){
+    function done(){
+      var el = $(hintId);
+      if (!el) return;
+      el.textContent = '已复制到剪贴板。';
+      setTimeout(function(){ if (el.textContent === '已复制到剪贴板。') el.textContent = ''; }, 2600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+  function downloadText(filename, text){
+    var blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 0);
+  }
+
+  function answerHTML(v){
+    return v && v.trim() ? esc(v.trim()) : '<span class="blank">（留白）</span>';
+  }
+  function buildLetterHTML(prompts, own, other){
+    var html = '<div class="letter-half"><div class="lh-title">你的那一半</div>';
+    for (var i = 0; i < 3; i++){
+      html += '<p><span class="q">' + esc(prompts[i]) + '</span>' + answerHTML(own[i]) + '</p>';
+    }
+    html += '</div><div class="letter-half"><div class="lh-title">TA 的那一半</div>';
+    for (var k = 0; k < 3; k++){
+      html += '<p><span class="q">' + esc(prompts[k]) + '</span>' + answerHTML(other[k]) + '</p>';
+    }
+    html += '</div><div class="letter-end">两半合上，才算一封。</div>';
+    return html;
+  }
+  function lineValue(v){ return v && v.trim() ? v.trim() : '（留白）'; }
+  function buildLetterText(prompts, own, other){
+    var out = '《合璧》\n\n你的那一半：\n';
+    for (var i = 0; i < 3; i++) out += '· ' + prompts[i] + '：' + lineValue(own[i]) + '\n';
+    out += '\nTA 的那一半：\n';
+    for (var k = 0; k < 3; k++) out += '· ' + prompts[k] + '：' + lineValue(other[k]) + '\n';
+    out += '\n两半合上，才算一封。';
+    return out;
+  }
+
+  /* ---- key card (canvas -> png) ---- */
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function wrapCode(ctx, code, maxW, maxH, startSize){
+    var size = startSize;
+    while (size >= 14){
+      ctx.font = '500 ' + size + 'px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      var lines = [], cur = '';
+      for (var i = 0; i < code.length; i++){
+        var test = cur + code.charAt(i);
+        if (ctx.measureText(test).width > maxW && cur.length > 0){
+          lines.push(cur); cur = code.charAt(i);
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+      if (lines.length * size * 1.5 <= maxH) return { size: size, lines: lines };
+      size -= 2;
+    }
+    return { size: 14, lines: [code] };
+  }
+  function drawKeyCard(code){
+    var c = document.createElement('canvas');
+    c.width = 1080; c.height = 1440;
+    var x = c.getContext('2d');
+
+    var bg = x.createLinearGradient(0, 0, 0, 1440);
+    bg.addColorStop(0, '#0b0f16');
+    bg.addColorStop(1, '#131b26');
+    x.fillStyle = bg;
+    x.fillRect(0, 0, 1080, 1440);
+
+    var glow = x.createRadialGradient(540, 270, 0, 540, 270, 760);
+    glow.addColorStop(0, 'rgba(143,227,200,.20)');
+    glow.addColorStop(.5, 'rgba(143,227,200,.04)');
+    glow.addColorStop(1, 'rgba(143,227,200,0)');
+    x.fillStyle = glow;
+    x.fillRect(0, 0, 1080, 1440);
+
+    x.strokeStyle = 'rgba(255,255,255,.18)';
+    x.lineWidth = 2;
+    roundRect(x, 40, 40, 1000, 1360, 46);
+    x.stroke();
+
+    x.save();
+    x.translate(540, 268);
+    x.lineWidth = 13;
+    x.lineCap = 'round';
+    var eg = x.createLinearGradient(-120, -120, 120, 120);
+    eg.addColorStop(0, '#b4f3e0');
+    eg.addColorStop(.55, '#8fe3c8');
+    eg.addColorStop(1, '#e7c48f');
+    x.strokeStyle = eg;
+    x.beginPath(); x.arc(-8, 0, 108, Math.PI / 2, Math.PI * 1.5); x.stroke();
+    x.beginPath(); x.arc(8, 0, 108, -Math.PI / 2, Math.PI / 2); x.stroke();
+    x.restore();
+
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.fillStyle = '#f2ede2';
+    x.font = '600 112px "Songti SC","SimSun",serif';
+    x.fillText('合 璧', 540, 492);
+
+    x.fillStyle = '#8fe3c8';
+    x.font = '500 30px "Songti SC","SimSun",serif';
+    x.fillText('半 璧 · 第 一 半', 540, 582);
+
+    var bx = 84, by = 640, bw = 912, bh = 548;
+    x.fillStyle = 'rgba(255,255,255,.05)';
+    roundRect(x, bx, by, bw, bh, 28);
+    x.fill();
+    x.strokeStyle = 'rgba(255,255,255,.14)';
+    x.lineWidth = 2;
+    roundRect(x, bx, by, bw, bh, 28);
+    x.stroke();
+
+    var fit = wrapCode(x, code, bw - 72, bh - 72, 30);
+    x.font = '500 ' + fit.size + 'px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    x.fillStyle = '#dbe6e4';
+    x.textAlign = 'left';
+    x.textBaseline = 'top';
+    var ly = by + 38;
+    for (var i = 0; i < fit.lines.length; i++){
+      x.fillText(fit.lines[i], bx + 36, ly);
+      ly += fit.size * 1.5;
+    }
+
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.fillStyle = '#9aa0ad';
+    x.font = '400 27px "Songti SC","SimSun",serif';
+    x.fillText('把这张卡发给 TA。', 540, 1250);
+    x.fillText('等 TA 写下自己那一半，两半合上，才成一封完整的信。', 540, 1296);
+
+    x.fillStyle = '#687083';
+    x.font = '400 22px "Songti SC","SimSun",serif';
+    x.fillText('合璧 · 有些话，要两半才拼得出来', 540, 1352);
+
+    return c.toDataURL('image/png');
+  }
+
+  /* ---- share ---- */
+  function shareOrCopy(title, text, hintId){
+    if (navigator.share){
+      navigator.share({title: title, text: text}).catch(function(){});
+    } else {
+      copyText(text, hintId);
+    }
+  }
+  function shareHalf(){
+    var text = '《合璧》· 这是我的半璧：\n' + $('halfCode').value +
+      '\n\n打开《合璧》，点「我有 TA 的半璧」，把上面这一串贴进去，再写下你的那一半——两半合上，才成一封完整的信。';
+    shareOrCopy('合璧 · 半璧', text, 'copyHint');
+  }
+  function shareReceipt(){
+    var text = '《合璧》· 我把你们的那一半合上了，这是回执码：\n' + $('receiptOut').value +
+      '\n\n打开《合璧》，点「TA 把合璧信发回来了 →」，把上面这一串贴进去，就能看到这一封。';
+    shareOrCopy('合璧 · 回执码', text, 'receiptHint');
+  }
+
+  /* ---- mobile PWA ---- */
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    });
+  }
+
+  if (!navigator.share){
+    $('btnShareHalf').classList.add('hidden');
+    $('btnShareReceipt').classList.add('hidden');
+  }
+
+  /* ---- write half ---- */
+  var keycardDataUrl = '';
+
+  $('btnSeal').addEventListener('click', function(){
+    var prompts = ['wp1','wp2','wp3'].map(function(id){ return $(id).value.trim(); });
+    var answers = ['w1','w2','w3'].map(function(id){ return $(id).value.trim(); });
+    if (prompts.some(function(x){ return !x; })){
+      showError('writeError', '每句的开头别空着；不想写，可以点「换一题」试试。');
+      return;
+    }
+    if (!answers.some(function(x){ return x; })){
+      showError('writeError', '至少写一句吧——哪怕只写几个字。');
+      return;
+    }
+    showError('writeError', '');
+    var code = packHalf(prompts, answers);
+    $('halfCode').value = code;
+    keycardDataUrl = drawKeyCard(code);
+    $('keycardPreview').src = keycardDataUrl;
+    $('writeFieldsWrap').classList.add('hidden');
+    $('writeDone').classList.remove('hidden');
+    $('copyHint').textContent = '';
+    $('writeDone').scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+
+  $('btnSaveCard').addEventListener('click', function(){
+    if (!keycardDataUrl) return;
+    var a = document.createElement('a');
+    a.href = keycardDataUrl;
+    a.download = '合璧-半璧卡.png';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+
+  $('btnCopyHalf').addEventListener('click', function(){
+    copyText($('halfCode').value, 'copyHint');
+  });
+
+  $('btnRewrite').addEventListener('click', function(){
+    $('writeDone').classList.add('hidden');
+    $('writeFieldsWrap').classList.remove('hidden');
+    $('copyHint').textContent = '';
+  });
+
+  /* ---- join ---- */
+  var incoming = null;
+  var letterText = '';
+
+  function renderJoinFields(prompts){
+    var html = '';
+    for (var i = 0; i < 3; i++){
+      html += '<div class="field">' +
+        '<span class="field-label">0' + (i + 1) + ' · ' + esc(prompts[i]) + '</span>' +
+        '<input class="input" id="j' + (i + 1) + '" type="text" maxlength="60" autocomplete="off" placeholder="接着这句往下写……" />' +
+        '</div>';
+    }
+    $('joinFields').innerHTML = html;
+  }
+
+  $('btnOpenHalf').addEventListener('click', function(){
+    showError('joinError', '');
+    try {
+      incoming = unpackHalf($('incomingCode').value);
+    } catch (err) {
+      incoming = null;
+      showError('joinError', '这不是一张完整的半璧。检查一下有没有复制全（应该以 HB1. 开头）。');
+      return;
+    }
+    renderJoinFields(incoming.prompts);
+    $('joinStep1').classList.add('hidden');
+    $('joinStep2').classList.remove('hidden');
+    $('joinStep2').scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+
+  $('btnJoin').addEventListener('click', function(){
+    if (!incoming) return;
+    var b = ['j1','j2','j3'].map(function(id){ return $(id).value.trim(); });
+    if (!b.some(function(x){ return x; })){
+      showError('joinError2', '至少写一句吧——哪怕只写几个字。');
+      return;
+    }
+    showError('joinError2', '');
+
+    var p = incoming.prompts;
+    $('letter').innerHTML = buildLetterHTML(p, b, incoming.answers);
+    letterText = buildLetterText(p, b, incoming.answers);
+    $('receiptOut').value = packReceipt(p, incoming.answers, b);
+    $('receiptHint').textContent = '';
+
+    $('joinStep2').classList.add('hidden');
+    $('joinResult').classList.remove('hidden');
+    $('letterHint').textContent = '';
+    $('joinResult').scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+
+  $('btnCopyLetter').addEventListener('click', function(){ copyText(letterText, 'letterHint'); });
+  $('btnDownload').addEventListener('click', function(){ downloadText('合璧.txt', letterText); });
+  $('btnCopyReceipt').addEventListener('click', function(){ copyText($('receiptOut').value, 'receiptHint'); });
+  $('btnShareHalf').addEventListener('click', shareHalf);
+  $('btnShareReceipt').addEventListener('click', shareReceipt);
+  $('btnAgain').addEventListener('click', function(){
+    incoming = null;
+    letterText = '';
+    $('joinResult').classList.add('hidden');
+    $('joinStep2').classList.add('hidden');
+    $('joinStep1').classList.remove('hidden');
+    $('incomingCode').value = '';
+    showError('joinError', '');
+    showError('joinError2', '');
+    showView('join');
+  });
+
+  /* ---- open receipt ---- */
+  var receiptLetterText = '';
+
+  $('btnOpenReceipt').addEventListener('click', function(){
+    showError('receiptError', '');
+    var r;
+    try {
+      r = unpackReceipt($('receiptCode').value);
+    } catch (err) {
+      showError('receiptError', '这不是一张完整的回执码。检查一下有没有复制全（应该以 HB2. 开头）。');
+      return;
+    }
+    $('letterOpen').innerHTML = buildLetterHTML(r.prompts, r.a, r.b);
+    receiptLetterText = buildLetterText(r.prompts, r.a, r.b);
+    $('openStep1').classList.add('hidden');
+    $('openResult').classList.remove('hidden');
+    $('letterHintOpen').textContent = '';
+    $('openResult').scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+
+  $('btnCopyLetterOpen').addEventListener('click', function(){ copyText(receiptLetterText, 'letterHintOpen'); });
+  $('btnDownloadOpen').addEventListener('click', function(){ downloadText('合璧.txt', receiptLetterText); });
+
+})();
+</script>
+</body>
+</html>
